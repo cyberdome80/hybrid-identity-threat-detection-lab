@@ -15,6 +15,8 @@ I connected an on-premises Windows Active Directory server to Keycloak (an open-
 • Company Application: Grafana (192.168.10.10:3000) connected to Keycloak using OpenID Connect (OIDC) so users sign in with one click (CyberdomeSSO).
 • Security Monitoring (SIEM): Splunk Enterprise (192.168.10.10:8000) collecting live login and admin logs from Keycloak into a dedicated keycloak_iam index.
 • Attacker Machine: Kali Linux (192.168.10.250) used to test how an attacker probes and abuses SSO login endpoints.
+
+
 ![How the Pipeline Works](00-architecture-diagram.drawio.png)
 
 
@@ -24,12 +26,15 @@ Step 1: Building the Login Pipeline and Collecting Logs
 ### 1. Syncing Active Directory Users to Keycloak
 
 I created a separate folder called SSO_Lab in Windows Active Directory and linked it to Keycloak using a read-only sync account (svc_keycloak). This lets Keycloak check employee passwords directly against Active Directory without saving duplicate copies.
+
 ![Active Directory Structure](01-ad-structure.png)
+
 ![Keycloak AD User Sync](02-keycloak-ad-sync.png)
 
 ### 2. Setting Up One-Click Login (SSO) for Grafana
 
 I registered Grafana as a trusted application inside Keycloak and tested the full login flow. When alice.muller clicks Sign in with CyberdomeSSO on Grafana, Keycloak verifies her Active Directory credentials and logs her straight in.
+
 ![Grafana OIDC SSO Login](03-sso-login-success.png)
 
 ### 3. Sending Security Logs to Splunk
@@ -47,8 +52,11 @@ Next, I turned on User Events (tracking every login success and failure) and Adm
 • What I Found in the Logs: Looking at the logs, all four employee accounts were hit with failed login errors (LOGIN_ERROR) from 192.168.10.250 within 0.225 seconds. A human cannot type four usernames and passwords in under a quarter of a second, confirming an automated script.
 
 ![Password Spray Attack](05-password-spray-attack.png)
+
 ![Keycloak Attack Telemetry](06-keycloak-attack-telemetry.png)
+
 ![User Events Spray](06a-user-events-spray.png)
+
 ![Splunk Raw Spray Events](04a-splunk-raw-spray-events.png)
 
 ```
