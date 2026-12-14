@@ -40,6 +40,7 @@ I registered Grafana as a trusted application inside Keycloak and tested the ful
 ### 3. Sending Security Logs to Splunk
 
 Next, I turned on User Events (tracking every login success and failure) and Admin Events (tracking any changes made by administrators) inside Keycloak. I streamed those logs out of Docker into /var/log/keycloak-events.log and connected the file to Splunk so I could monitor everything from one dashboard.
+
 ![Splunk Keycloak Telemetry](04-splunk-keycloak-logs.png)
 
 
@@ -58,6 +59,7 @@ Next, I turned on User Events (tracking every login success and failure) and Adm
 ![User Events Spray](06a-user-events-spray.png)
 
 ![Splunk Raw Spray Events](04a-splunk-raw-spray-events.png)
+
 
 ```
 index="keycloak_iam" type="LOGIN_ERROR" error="invalid_user_credentials" ipAddress="192.168.10.250"
@@ -84,3 +86,12 @@ Once I confirmed both attacks in the logs, I locked down the environment just li
 4. Blocked the Attacker's IP: Added an iptables firewall rule on the Ubuntu server to drop all traffic coming from Kali Linux (192.168.10.250), simulating a perimeter firewall block.
 
 ![SOC Containment Firewall Rule](07-soc-containment-remediation.png)
+
+
+
+## Key Takeaways and Conclusion
+
+Building and defending this lab reinforced a critical reality in modern security operations: attackers do not need to break through network firewalls if weak identity configurations let them walk straight through the front door.
+• Visibility Across Identity Layers: Connecting Active Directory, Keycloak SSO, and Splunk showed how important it is to monitor both user login events and administrator configuration changes in one central place.
+• Spotting Automated Behavior: Seeing four failed logins happen within 0.225 seconds proved how sub-second timing analysis separates real user typos from automated password-spraying scripts.
+• Defense in Depth: Stopping an identity attack requires more than just blocking an IP address. Complete containment means killing active attacker sessions, removing unauthorized app persistence, and closing legacy authentication flows like Direct Access Grants.
