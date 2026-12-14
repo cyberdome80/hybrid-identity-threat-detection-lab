@@ -92,6 +92,9 @@ Once I confirmed both attacks in the logs, I locked down the environment just li
 ## Key Takeaways and Conclusion
 
 Building and defending this lab reinforced a critical reality in modern security operations: attackers do not need to break through network firewalls if weak identity configurations let them walk straight through the front door.
+
 • Visibility Across Identity Layers: Connecting Active Directory, Keycloak SSO, and Splunk showed how important it is to monitor both user login events and administrator configuration changes in one central place.
+
 • Spotting Automated Behavior: Seeing four failed logins happen within 0.225 seconds proved how sub-second timing analysis separates real user typos from automated password-spraying scripts.
+
 • Defense in Depth: Stopping an identity attack requires more than just blocking an IP address. Complete containment means killing active attacker sessions, removing unauthorized app persistence, and closing legacy authentication flows like Direct Access Grants.
