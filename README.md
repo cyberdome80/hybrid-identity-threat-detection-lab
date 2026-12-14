@@ -1,8 +1,8 @@
 
-Hybrid Identity Security & Threat Detection Lab (Active Directory, Keycloak SSO & Splunk)
+# Hybrid Identity Security & Threat Detection Lab (Active Directory, Keycloak SSO & Splunk)
 
 
-What This Project Is About
+## What This Project Is About
 
 Today, attackers rarely break through firewalls. Instead, they log in using stolen passwords or weak login settings. In this lab, I built a realistic company login setup from scratch to understand how modern Single Sign-On (SSO) systems work, how attackers try to abuse them, and how a SOC Analyst investigates and stops those attacks.
 I connected an on-premises Windows Active Directory server to Keycloak (an open-source Identity Provider similar to Okta or Microsoft Entra ID) so employees can log into Grafana with one corporate account. Then, I forwarded all login and admin activity logs into Splunk, simulated two real-world identity attacks from Kali Linux, ran Splunk search queries to investigate the logs, and locked down the environment.
@@ -20,7 +20,7 @@ I connected an on-premises Windows Active Directory server to Keycloak (an open-
 ![How the Pipeline Works](00-architecture-diagram.drawio.png)
 
 
-Step 1: Building the Login Pipeline and Collecting Logs
+## Step 1: Building the Login Pipeline and Collecting Logs
 
 
 ### 1. Syncing Active Directory Users to Keycloak
@@ -69,7 +69,7 @@ index="keycloak_iam" type="LOGIN_ERROR" error="invalid_user_credentials" ipAddre
 ![Splunk Password Spray Detection Table](04b-splunk-spray-detection.png)
 
 
-Attack 2: Planting a Fake Backdoor App (MITRE ATT&CK T1098.003)
+### Attack 2: Planting a Fake Backdoor App (MITRE ATT&CK T1098.003)
 
 • What Happened: When attackers steal an admin account, they often register a fake, harmless-looking app inside the SSO system so they can keep accessing company data even if the admin later changes their password. I simulated this by creating an unauthorized app called Shadow-Data-Sync with background service permissions.
 • What I Found in the Logs: By checking Keycloak's Admin Events, I spotted the exact CREATE CLIENT record for Shadow-Data-Sync and traced the user ID (d3d9fa77-0e25-4e95-9cd0-e16690cd9e2e) back to the compromised administrator account.
